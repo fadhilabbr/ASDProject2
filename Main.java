@@ -13,8 +13,10 @@ import java.util.Scanner;
 public class Main {
 
     public static void main(String[] args) {
-        String mataKuliahPath = "matakuliah.csv";
-        String prasyaratPath  = "prasyarat.csv";
+        String dataDirPath    = "data";
+        String mataKuliahPath = dataDirPath + "/matakuliah.csv";
+        String prasyaratPath  = dataDirPath + "/prasyarat.csv";
+        String mhsDirPath     = "mahasiswa";
 
         // Jika file mahasiswa diberikan lewat argumen, langsung pakai
         if (args.length >= 1) {
@@ -23,12 +25,30 @@ public class Main {
                 mataKuliahPath = args[0];
                 prasyaratPath  = args[1];
                 mhsPath        = args[2];
+                if (!new File(mataKuliahPath).exists()) {
+                    File inDataDir = new File(dataDirPath, mataKuliahPath);
+                    if (inDataDir.exists()) {
+                        mataKuliahPath = inDataDir.getPath();
+                    }
+                }
+                if (!new File(prasyaratPath).exists()) {
+                    File inDataDir = new File(dataDirPath, prasyaratPath);
+                    if (inDataDir.exists()) {
+                        prasyaratPath = inDataDir.getPath();
+                    }
+                }
+            }
+            if (!new File(mhsPath).exists()) {
+                File inMhsDir = new File(mhsDirPath, mhsPath);
+                if (inMhsDir.exists()) {
+                    mhsPath = inMhsDir.getPath();
+                }
             }
             jalankan(mataKuliahPath, prasyaratPath, mhsPath);
             return;
         }
 
-        File dir = new File(".");
+        File dir = new File(mhsDirPath);
         File[] txtFiles = dir.listFiles(new FilenameFilter() {
             public boolean accept(File d, String name) {
                 return name.toLowerCase().endsWith(".txt");
@@ -36,7 +56,7 @@ public class Main {
         });
 
         if (txtFiles == null || txtFiles.length == 0) {
-            System.err.println("Tidak ada file mahasiswa (.txt) di direktori ini.");
+            System.err.println("Tidak ada file mahasiswa (.txt) di folder '" + mhsDirPath + "'.");
             return;
         }
 
@@ -70,8 +90,8 @@ public class Main {
 
         if (!mkFile.exists() || !prFile.exists() || !mhsFile.exists()) {
             System.err.println("Error: Salah satu berkas input tidak ditemukan!");
-            System.err.println("matakuliah.csv : " + (mkFile.exists()  ? "OK" : "TIDAK DITEMUKAN"));
-            System.err.println("prasyarat.csv  : " + (prFile.exists()  ? "OK" : "TIDAK DITEMUKAN"));
+            System.err.println(mataKuliahPath + " : " + (mkFile.exists()  ? "OK" : "TIDAK DITEMUKAN"));
+            System.err.println(prasyaratPath + "  : " + (prFile.exists()  ? "OK" : "TIDAK DITEMUKAN"));
             System.err.println(mhsPath + "     : " + (mhsFile.exists() ? "OK" : "TIDAK DITEMUKAN"));
             return;
         }
