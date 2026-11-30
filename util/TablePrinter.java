@@ -29,20 +29,19 @@ public class TablePrinter {
             Node curr = result.belumBisaDiambil.getHead();
             while (curr != null) {
                 UnmetCourse unmet = (UnmetCourse) curr.data;
-                StringBuilder sb = new StringBuilder();
-                sb.append(unmet.mataKuliah.getKode()).append(": belum lulus ");
+                String output = unmet.mataKuliah.getKode() + ": belum lulus ";
 
                 Node pCurr = unmet.unmetPrereqs.getHead();
                 boolean first = true;
                 while (pCurr != null) {
                     if (!first) {
-                        sb.append(", ");
+                        output += ", ";
                     }
-                    sb.append((String) pCurr.data);
+                    output += (String) pCurr.data;
                     first = false;
                     pCurr = pCurr.next;
                 }
-                System.out.println(sb.toString());
+                System.out.println(output);
                 curr = curr.next;
             }
         }
